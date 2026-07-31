@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://cmkl2lng4tryo"]
+
+[ext_resource type="Script" uid="uid://m8h37el1w3lf" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="PackedScene" uid="uid://bb8xwjnm6auat" path="res://enemy_bullet.tscn" id="2_iifgy"]
+[ext_resource type="Texture2D" uid="uid://dvedkumb225vk" path="res://ufoBlue.png" id="2_qi2p4"]
+[ext_resource type="AudioStream" uid="uid://c6ut2ild6vwtx" path="res://space laser.wav" id="4_iifgy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iifgy"]
+size = Vector2(90, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gyqm"]
+size = Vector2(90, 90)
+
+[node name="Enemy" type="Area2D"]
+script = ExtResource("1_4gyqm")
+bullet_scene = ExtResource("2_iifgy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_qi2p4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_iifgy")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_4gyqm")
+
+[node name="EnemyShootSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_iifgy")
+volume_db = -6.0

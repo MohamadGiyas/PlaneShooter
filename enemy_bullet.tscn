@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://bb8xwjnm6auat"]
+
+[ext_resource type="Script" uid="uid://i4kqhk0f2wk4" path="res://enemy_bullet.gd" id="1_1xapl"]
+[ext_resource type="Texture2D" uid="uid://5lku63vt0k6b" path="res://laserRed11.png" id="2_gl7bs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgp66"]
+
+[node name="EnemyBullet" type="Area2D"]
+script = ExtResource("1_1xapl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_gl7bs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mgp66")

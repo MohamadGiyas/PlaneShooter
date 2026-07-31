@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://rq8c778h7bfg"]
+
+[ext_resource type="Script" uid="uid://vkvpvblcwjmm" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://c7bc8nlice6vu" path="res://bullet.tscn" id="2_hqtel"]
+[ext_resource type="Texture2D" uid="uid://dyu3utkdw04vi" path="res://playerShip1_red.png" id="2_i3pqv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqtel"]
+size = Vector2(98, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+size = Vector2(98, 76)
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_onrkg")
+bullet_scene = ExtResource("2_hqtel")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_i3pqv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hqtel")
+
+[node name="ShootCooldown" type="Timer" parent="."]
+wait_time = 0.12
+one_shot = true
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_i3pqv")

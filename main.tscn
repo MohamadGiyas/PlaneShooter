@@ -1,0 +1,194 @@
+[gd_scene load_steps=11 format=3 uid="uid://bc4uejl3uj8ui"]
+
+[ext_resource type="Script" uid="uid://b38c72o4qhxbq" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cmkl2lng4tryo" path="res://enemy.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://rq8c778h7bfg" path="res://player.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://rf8gn5clr6v8" path="res://boss.tscn" id="3_kek77"]
+[ext_resource type="Texture2D" uid="uid://b1dedsssdka2c" path="res://Bakgrond.png" id="4_1bvp3"]
+[ext_resource type="FontFile" uid="uid://c5yah5vmubw3q" path="res://Tagesschrift-Regular.ttf" id="4_5vw27"]
+[ext_resource type="Script" uid="uid://dicr81ev7ixgo" path="res://background.gd" id="5_lquwl"]
+[ext_resource type="AudioStream" uid="uid://0dk5tk8g6xeq" path="res://laser1.wav" id="7_272bh"]
+[ext_resource type="AudioStream" uid="uid://udr6wkaafifs" path="res://ssstik.io_1767350238103.ogg" id="8_kek77"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+bg_color = Color(0.101960786, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5019608, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.2509804, 0, 1, 1)
+shadow_size = 12
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_ig7tw")
+enemy_scene = ExtResource("2_0xm2m")
+boss_scene = ExtResource("3_kek77")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Bullets" type="Node2D" parent="."]
+
+[node name="EnemySpawnTimer" type="Timer" parent="."]
+
+[node name="player" parent="." instance=ExtResource("3_1bvp3")]
+
+[node name="Lasersound" type="AudioStreamPlayer" parent="player"]
+stream = ExtResource("7_272bh")
+volume_db = -6.0
+
+[node name="PlayerHP" type="Node2D" parent="player"]
+
+[node name="Bar" type="ColorRect" parent="player/PlayerHP"]
+offset_left = -20.0
+offset_top = 30.0
+offset_right = 20.0
+offset_bottom = 50.0
+scale = Vector2(1, 0.5)
+color = Color(1, 0.01999998, 0.01999998, 1)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+theme_override_colors/font_outline_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
+theme_override_fonts/font = ExtResource("4_5vw27")
+theme_override_font_sizes/font_size = 50
+text = "SCORE: 0"
+
+[node name="GameOverLabel" type="Label" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.5
+offset_top = -37.5
+offset_right = 68.5
+offset_bottom = 37.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_5vw27")
+theme_override_font_sizes/font_size = 40
+text = "GAME OVER
+Press R to Restart
+"
+
+[node name="StartButton" type="Button" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.02, 0.02, 0.02, 1)
+theme_override_fonts/font = ExtResource("4_5vw27")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_5vw27")
+text = "Start"
+
+[node name="ExitLabel" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -82.0
+offset_right = -22.0
+offset_bottom = 42.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("4_5vw27")
+theme_override_font_sizes/font_size = 32
+text = "Exit"
+
+[node name="StageLabel" type="Label" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -119.0
+offset_top = -42.0
+offset_right = 119.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_5vw27")
+theme_override_font_sizes/font_size = 64
+text = "LEVEL 1"
+
+[node name="PausePanel" type="Panel" parent="UI"]
+process_mode = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(2, 2)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.5
+offset_top = -52.0
+offset_right = 58.5
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuButton" type="Button" parent="UI/PausePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_5vw27")
+theme_override_font_sizes/font_size = 45
+text = "Menu"
+
+[node name="ResumeButton" type="Button" parent="UI/PausePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_5vw27")
+theme_override_font_sizes/font_size = 45
+text = "Resume"
+
+[node name="EnemyBullets" type="Node2D" parent="."]
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("5_lquwl")
+
+[node name="BG1" type="Sprite2D" parent="Background"]
+z_index = -10
+position = Vector2(-6.9999695, 932)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_1bvp3")
+centered = false
+
+[node name="BG2" type="Sprite2D" parent="Background"]
+z_index = -10
+position = Vector2(-5, -1372)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_1bvp3")
+centered = false
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_kek77")
+volume_db = -5.0

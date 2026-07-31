@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c6ut2ild6vwtx"
+path="res://.godot/imported/space laser.wav-c3cefa42cbc68549da436fb62784587b.sample"
+
+[deps]
+
+source_file="res://space laser.wav"
+dest_files=["res://.godot/imported/space laser.wav-c3cefa42cbc68549da436fb62784587b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://rf8gn5clr6v8"]
+
+[ext_resource type="Texture2D" uid="uid://bqprabx4g0iv8" path="res://enemyBlack1.png" id="1_0bnu1"]
+[ext_resource type="Script" uid="uid://frs06qk1mlw1" path="res://boss.gd" id="1_6xxrv"]
+[ext_resource type="PackedScene" uid="uid://bb8xwjnm6auat" path="res://enemy_bullet.tscn" id="2_skx2t"]
+[ext_resource type="AudioStream" uid="uid://dor6m8lajsevl" path="res://sfx_laser2.ogg" id="4_lnbgr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_skx2t"]
+size = Vector2(90, 81)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnbgr"]
+size = Vector2(90, 81)
+
+[node name="boss" type="CharacterBody2D"]
+script = ExtResource("1_6xxrv")
+bullet_scene = ExtResource("2_skx2t")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_0bnu1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -1.5)
+shape = SubResource("RectangleShape2D_skx2t")
+
+[node name="ShootTimer" type="Timer" parent="."]
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(1, -1.5)
+shape = SubResource("RectangleShape2D_lnbgr")
+
+[node name="Shootboss" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_lnbgr")
+volume_db = -0.275
+
+[node name="BossHP" type="Node2D" parent="."]
+
+[node name="Bar" type="ColorRect" parent="BossHP"]
+offset_left = -30.0
+offset_top = -45.0
+offset_right = 30.0
+offset_bottom = -25.0
+scale = Vector2(1, 0.5)
+color = Color(0.5951846, 1, 0.5974285, 1)
